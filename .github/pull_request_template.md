@@ -6,8 +6,8 @@
 
 <!-- Genau ein beobachtbares Ergebnis nennen. -->
 
-- Zugehöriges Issue:
-- Arbeitspaket:
+- Öffentliche Kurzbezeichnung des Arbeitspakets (ohne internen Link):
+- Früheres GitHub-Issue, falls vorhanden:
 - Ziel:
 - Umgesetzter Scope:
 - Nicht-Ziele:
