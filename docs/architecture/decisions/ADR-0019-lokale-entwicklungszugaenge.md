@@ -8,6 +8,11 @@
 - Zuordnung: [AP-01 (#9)](https://github.com/tomas-fuerl/SoSeBaMa/issues/9)
 - Geltungsbereich: Entwicklungsbetrieb AP-00 bis AP-11
 
+Seit 20.12.2026 ersetzt [ADR-0021](ADR-0021-freigaben-openproject.md)
+ausschließlich die Quelle für den Originalnachweis und die Akteur-ID der
+Rahmenfreigabe. Die übrigen Vorgaben gelten weiter. Der folgende Text
+dokumentiert die ursprüngliche Entscheidung.
+
 ## Kontext und Problem
 
 Die bisherige Regel legt die Synology als Speicherort für sämtliche Secrets

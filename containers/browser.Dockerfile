@@ -2,11 +2,22 @@
 # Keep this source equal to containers/browser-runtime.json (policy-tested).
 FROM mcr.microsoft.com/playwright:v1.65.0-noble@sha256:6e3fb709361521eb27161606e6da6d2674e5e89fa16516cb37d6fdd91372273d AS prepared
 
-# Fix APT and the seven medium PCRE2 findings; no browser/npm download.
+# Pin affected Ubuntu packages without downloading browsers or npm.
 RUN apt-get update \
-    && apt-get install --yes --no-install-recommends --only-upgrade \
+    && DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends --only-upgrade \
        apt=2.8.4ubuntu0.1 libapt-pkg6.0t64=2.8.4ubuntu0.1 \
+       dbus=1.14.10-4ubuntu4.2 \
+       dbus-bin=1.14.10-4ubuntu4.2 \
+       dbus-daemon=1.14.10-4ubuntu4.2 \
+       dbus-session-bus-common=1.14.10-4ubuntu4.2 \
+       dbus-system-bus-common=1.14.10-4ubuntu4.2 \
+       dbus-user-session=1.14.10-4ubuntu4.2 \
+       libc-bin=2.39-0ubuntu8.13 \
+       libc6=2.39-0ubuntu8.13 \
+       libdbus-1-3=1.14.10-4ubuntu4.2 \
        libpcre2-8-0=10.42-4ubuntu2.2 \
+       login=1:4.13+dfsg1-4ubuntu3.4 \
+       passwd=1:4.13+dfsg1-4ubuntu3.4 \
     && rm -rf /var/lib/apt/lists /var/cache/apt /root/.npm \
        /usr/lib/node_modules /usr/local/lib/node_modules \
     && rm -f /usr/bin/npm /usr/bin/npx /usr/bin/yarn /usr/bin/yarnpkg \
