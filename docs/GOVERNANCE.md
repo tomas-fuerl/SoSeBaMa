@@ -144,7 +144,7 @@ gilt einschließlich ihrer getrennten Freigaben weiter.
 
 ### Rahmenfreigabe
 
-**Status: Vorgeschlagen.** Die folgende Dokumentation erteilt noch keine
+**Status: Inaktiv.** Die folgende Dokumentation erteilt keine
 Rahmenfreigabe. Auch die Integration dieser Dokumentation in `main` aktiviert
 sie nicht. Der Projekteigentümer dokumentiert eine gesonderte, ausdrückliche
 Entscheidung in OpenProject und verlinkt die geltende Fassung des
@@ -184,12 +184,12 @@ gemergten Revert-PR. Vor dem Rückbau ist eine aktive Rahmenfreigabe zu widerruf
 
 ### Eigentümeraktionen verifizieren
 
-Vor jeder Aktivierung müssen der getrennte Schreibdienst abgenommen und
-der Nachweisweg für OpenProject ausdrücklich beschlossen und geprüft sein.
-Solange [ADR-0019](architecture/decisions/ADR-0019-lokale-entwicklungszugaenge.md)
-den bisherigen GitHub-Nachweis verlangt, bleibt die neue Rahmenfreigabe
-inaktiv. Der [Vorschlag für den Wechsel](architecture/decisions/ADR-0021-freigaben-openproject.md)
-erteilt keine Freigabe. Der Schreibdienst prüft die in OpenProject ausgewiesene
+[ADR-0021](architecture/decisions/ADR-0021-freigaben-openproject.md)
+legt OpenProject als Quelle des Freigabenachweises fest. Die übrigen
+Schutzvorgaben aus [ADR-0019](architecture/decisions/ADR-0019-lokale-entwicklungszugaenge.md)
+gelten weiter. Vor jeder Aktivierung muss der Eigentümer den getrennten
+Schreibdienst technisch abnehmen und die Rahmenfreigabe persönlich erteilen.
+Der Schreibdienst prüft die in OpenProject ausgewiesene
 stabile Akteur-ID gegen die bestätigte Eigentümeridentität und deren
 Berechtigung für die konkrete Entscheidung. Bewertet werden der verlinkte
 Originalnachweis, der genehmigte Scope und seine Bedingungen. Die Aktion

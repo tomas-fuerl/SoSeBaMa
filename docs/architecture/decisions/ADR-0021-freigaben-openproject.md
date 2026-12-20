@@ -1,23 +1,24 @@
 # ADR-0021: Nachweis der Rahmenfreigabe in OpenProject
 
-- Status: Vorgeschlagen
-- Datum des Entwurfs: 2026-12-20
-- Entscheidung durch den Projekteigentümer steht aus.
+- Status: Angenommen
+- Datum: 2026-12-20
+- Eigentümer: Projekteigentümer
+- Geltungsbereich: Nachweis der Rahmenfreigabe für AP-00 bis AP-11
 - Arbeitspaket: Umstellung der Aufgabensteuerung auf OpenProject
 
 ## Kontext und Problem
 
-[ADR-0019](ADR-0019-lokale-entwicklungszugaenge.md) verlangt einen
-GitHub-Originalnachweis für autonome Schreibaktionen. Die Aufgaben und
-Freigaben sollen künftig in OpenProject geführt werden. Der Wechsel der
-Aufgabenverwaltung darf keine Schreibberechtigung erzeugen.
+[ADR-0019](ADR-0019-lokale-entwicklungszugaenge.md) sah für autonome
+Schreibaktionen eine Eigentümerentscheidung in GitHub vor. OpenProject führt
+jetzt Aufgaben und Entscheidungen. Die Freigabe soll am selben Ort
+überprüfbar sein. Die Übernahme der Aufgaben erteilt keine Schreibrechte.
 
 ## Ziele und Nicht-Ziele
 
 Der getrennte Schreibdienst muss eine menschliche Entscheidung in
 OpenProject vor jeder einzelnen Aktion nachweisen können. Die Regeln für
-Geräte, Schlüssel, Sperrung, Reviews und Merges bleiben bestehen. Dieser
-Entwurf ändert weder aktive Zugänge noch die Rechte einer GitHub-App.
+Geräte, Schlüssel, Sperrung, Reviews und Merges bleiben bestehen. Diese
+Entscheidung ändert weder aktive Zugänge noch die Rechte einer GitHub-App.
 
 ## Entscheidungskriterien und betrachtete Optionen
 
@@ -29,11 +30,20 @@ Entwurf ändert weder aktive Zugänge noch die Rechte einer GitHub-App.
 
 ## Entscheidung und Begründung
 
-Vorgeschlagen ist die dritte Option, damit der Auftrag und seine Grenzen
-an einer Stelle prüfbar sind. Vor Annahme bleiben die Vorgaben von ADR-0019
-verbindlich. Für einen Wechsel ist eine ausdrückliche Folgeentscheidung zum
-Nachweisweg erforderlich. Der Eigentümer dokumentiert den neuen Geltungsbereich
-und verknüpft die betroffenen Entscheidungen beidseitig.
+Der Projekteigentümer hat die dritte Option gewählt. OpenProject ist die
+verbindliche Quelle für die Rahmenfreigabe. Dort lassen sich der Auftrag,
+seine Grenzen und ein Widerruf gemeinsam prüfen. Ein zusätzlicher
+Freigabeeintrag in GitHub ist nicht erforderlich.
+
+Diese Entscheidung ersetzt in ADR-0019 ausschließlich die Vorgabe, den
+Originalnachweis und die Akteur-ID für die Rahmenfreigabe aus GitHub zu
+beziehen. Alle übrigen Schutzmaßnahmen bleiben bestehen. Der Dienst muss
+weiterhin den Stand von `main` und die tatsächlichen GitHub-Ziele prüfen.
+
+**Die Rahmenfreigabe bleibt inaktiv.** Bis zur technischen Abnahme des
+getrennten Schreibdiensts und einer gesonderten persönlichen Freigabe
+durch den Eigentümer gilt das Einzelfreigabeverfahren. Weder der Merge
+dieser Entscheidung noch ein Eintrag der Assistenz aktiviert den Dienst.
 
 ## Folgen und Risiken
 
@@ -66,9 +76,9 @@ Die Rahmenfreigabe umfasst keine Pull Requests, Merges oder Deployments.
    Sperre überprüfen und zur Einzelfreigabe zurückkehren. Ein Rückbau
    der Dokumentation erfolgt über einen geprüften Revert-PR.
 
-## Offene Annahmen
+## Offene Nachweise vor der technischen Abnahme
 
-Vor der Entscheidung sind die technische Unveränderlichkeit und
-Identitätstrennung, die Auswirkungen auf den geplanten Schreibdienst,
-die Verfügbarkeit der Schnittstelle sowie Lizenz- und Betriebsaufwand
-zu belegen. Bis dahin bleibt der neue Schreibweg inaktiv.
+Zu belegen sind die Trennung der Identitäten, der Schutz vor nachträglichen
+Änderungen und die Verfügbarkeit der Schnittstelle. Der Eigentümer prüft
+auch Betriebsaufwand, Lizenzkosten und die Auswirkungen auf den Schreibdienst.
+Ein fehlender Nachweis sperrt den automatischen Schreibzugriff.
