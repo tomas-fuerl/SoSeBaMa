@@ -1,4 +1,4 @@
-FROM node:24.18.1-bookworm-slim@sha256:235600a8101ab264e117b1768e925532262668dc9b581ef1dd7d96ced463b8e7 AS dependencies
+FROM node:24.21.0-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6 AS dependencies
 
 WORKDIR /workspace
 
@@ -43,9 +43,37 @@ RUN pnpm --filter @sobama/config run build \
 RUN pnpm --filter @sobama/api deploy --prod --legacy /output/api
 RUN pnpm --filter @sobama/worker deploy --prod --legacy /output/worker
 
-FROM node:24.18.1-bookworm-slim@sha256:235600a8101ab264e117b1768e925532262668dc9b581ef1dd7d96ced463b8e7 AS runtime
+FROM node:24.21.0-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6 AS runtime
 
 ENV NODE_ENV=production
+
+# Nur die betroffenen Bookworm-Pakete aktualisieren. Die Versionsbindung
+# von bsdutils enthält zusätzlich die Debian-Epoche 1.
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends --only-upgrade \
+      apt=2.6.2 \
+      bsdutils=1:2.38.1-5+deb12u4 \
+      libapt-pkg6.0=2.6.2 \
+      libblkid1=2.38.1-5+deb12u4 \
+      libc-bin=2.36-9+deb12u15 \
+      libc6=2.36-9+deb12u15 \
+      libmount1=2.38.1-5+deb12u4 \
+      libpam-modules=1.5.2-6+deb12u3 \
+      libpam-modules-bin=1.5.2-6+deb12u3 \
+      libpam-runtime=1.5.2-6+deb12u3 \
+      libpam0g=1.5.2-6+deb12u3 \
+      libpcre2-8-0=10.42-1+deb12u2 \
+      libsmartcols1=2.38.1-5+deb12u4 \
+      libuuid1=2.38.1-5+deb12u4 \
+      libzstd1=1.5.4+dfsg2-5+deb12u1 \
+      login=1:4.13.1+dfsg1-0+deb12u1 \
+      mount=2.38.1-5+deb12u4 \
+      passwd=1:4.13.1+dfsg1-0+deb12u1 \
+      perl-base=5.36.0-7+deb12u4 \
+      util-linux=2.38.1-5+deb12u4 \
+      util-linux-extra=2.38.1-5+deb12u4 \
+      zlib1g=1:1.2.13.dfsg-1+deb12u1 \
+    && rm -rf /var/lib/apt/lists/*
 
 # Die Runtime startet ausschliesslich `node`; die Healthchecks nutzen ebenfalls
 # nur `node -e`. npm und corepack werden nicht benoetigt, bringen aber ein
