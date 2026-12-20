@@ -391,6 +391,25 @@ deren Updates muss der Override entweder entfallen, wenn Upstream sicher
 auflöst, oder neu qualifiziert werden; die Kanten-Regressionstests müssen
 weiter bestehen. Keine automatische Übertragung auf zukünftige Consumer.
 
+### Erneute Prüfung der Entwicklungsabhängigkeiten am 20.12.2026
+
+Auf `79356fb` meldeten Dependabot und `pnpm audit` dieselben vier Fälle.
+Drei betrafen Minimatch 11.0.7, einer Semver 7.8.5. Die drei bestehenden
+Selektoren für ESLint, Config Array und TypeScript ESTree verwenden nun
+Minimatch 11.0.18. Die Versionen der drei direkten Verbraucher blieben
+gleich. Minimatch benötigt dabei `@isaacs/nonrecursive-glob-match` ab
+1.1.8. Das Lockfile löst 1.1.9 auf. Semver 7.8.6 liegt im erlaubten
+Versionsbereich beider Verbraucher und benötigt keinen neuen Override.
+
+Die Installation mit eingefrorenem Lockfile, deaktivierten Skripten und
+strikter Prüfung der Peer-Abhängigkeiten bestand. `pnpm why --recursive`
+bestätigte je eine Version von Minimatch und Semver. Der Vergleich von
+Minimatch 11.0.7 und 11.0.18 ergab für 194 Projektpfade, 16 Muster,
+zwei Optionssätze und jeweils vollständige und partielle Treffer keine
+Abweichung in 12.416 Vergleichen. Die 21 Toolchain-Tests und
+`pnpm audit --json` bestanden. Das Audit meldete keine Befunde.
+Die Bedingungen zum Entfernen der drei Selektoren gelten weiterhin.
+
 ### Wartungsvertrag für Parent-Overrides und Debian-Fixpins
 
 Verantwortlich sind der Beitragende des Updates und der Projekteigentümer
