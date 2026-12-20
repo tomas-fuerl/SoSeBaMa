@@ -7,6 +7,8 @@ schrittweise in Umsetzung. Im Repository existieren minimale technische
 Web-, API- und Worker-Starts, aber noch keine fachliche Funktion.
 Normative technische Details stehen im [ADR-Index](decisions/README.md),
 fachliches Verhalten in den [Produktdokumenten](../product/VISION.md).
+Der [Prüfnachweis für AP-01](AP-01-ACCEPTANCE.md) fasst die Ergebnisse
+für das technische Fundament und die offenen Sicherheitsfragen zusammen.
 
 ## Offene technische Verifikationen
 
