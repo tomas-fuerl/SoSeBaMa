@@ -33,7 +33,7 @@ describe('qualified Minimatch consumer overrides', () => {
   it('resolves the fixed version at every actual consumer edge', () => {
     for (const consumer of minimatchConsumers()) {
       const manifest = consumer('minimatch/package.json') as { version: string };
-      expect(manifest.version).toBe('11.0.7');
+      expect(manifest.version).toBe('11.0.18');
     }
   });
 

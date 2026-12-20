@@ -74,7 +74,7 @@ strictPeerDependencies: true
 # deklariert.
 #
 # Minimatch 10.2.6 ist durch GHSA-g3hv-75wg-m249 betroffen. Die drei exakt
-# gepinnten Consumer werden nach separatem Kompatibilitätsnachweis auf 11.0.7
+# gepinnten Consumer werden nach separatem Kompatibilitätsnachweis auf 11.0.18
 # aufgelöst; kein globaler Major-Override. Nachweis und Entfernungsbedingungen:
 # docs/development/SUPPLY-CHAIN-CHECKS.md. Minimatch 11 bringt den sicheren
 # brace-expansion-Stand selbst mit; dessen bisheriger Override entfällt.
@@ -101,9 +101,9 @@ overrides:
   'source-map-js@': '1.2.2'
   'vite@': '8.2.6'
   '@nestjs/platform-express@11.1.29>multer': '2.5.0'
-  'eslint@10.8.1>minimatch': '11.0.7'
-  '@eslint/config-array@0.23.5>minimatch': '11.0.7'
-  '@typescript-eslint/typescript-estree@8.67.0>minimatch': '11.0.7'
+  'eslint@10.8.1>minimatch': '11.0.18'
+  '@eslint/config-array@0.23.5>minimatch': '11.0.18'
+  '@typescript-eslint/typescript-estree@8.67.0>minimatch': '11.0.18'
   'express@5.2.1>body-parser': '2.4.0'
   'express@5.2.1>proxy-addr': '2.0.8'
   'express@5.2.1>qs': '6.17.1'
