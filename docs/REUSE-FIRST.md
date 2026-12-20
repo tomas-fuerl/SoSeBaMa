@@ -19,7 +19,7 @@ kann. Neuerstellung ist die letzte Option.
 5. **Erweitern:** Fehlt nur ein kleiner Teil, die bestehende Lösung kompatibel
    und reviewbar ergänzen.
 6. **Neu erstellen:** Nur wenn Wiederverwendung und Erweiterung sachlich
-   ausscheiden; Gründe im Issue und Pull Request dokumentieren.
+   ausscheiden. Gründe im Arbeitspaket und Pull Request dokumentieren.
 7. **Konsolidieren:** Entstehende Duplikate entfernen oder eine geplante
    Ablösung mit Eigentümer und Termin festhalten.
 

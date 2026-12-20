@@ -34,7 +34,7 @@ prüfen und bei Problemen kontrolliert stoppen kann.
 - Platzhalter sichtbar kennzeichnen und direkt erklären.
 - Keine Secrets, realen Domains, IP-Adressen, Hostnamen, Ports oder lokalen
   Infrastrukturpfade dokumentieren.
-- Für Entscheidungen auf das zugehörige Issue oder ADR verweisen.
+- Entscheidungen im Arbeitspaket festhalten. Öffentlich nur auf das ADR oder den PR verweisen.
 - Screenshots nur ergänzend nutzen; alle notwendigen Informationen müssen
   textuell verfügbar sein.
 

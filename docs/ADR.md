@@ -61,7 +61,7 @@ nicht wiederverwendet.
 - Status:
 - Datum:
 - Eigentümer:
-- Bezogenes Issue:
+- Öffentliche Kurzbezeichnung des Arbeitspakets:
 
 ## Kontext und Problem
 ## Ziele und Nicht-Ziele

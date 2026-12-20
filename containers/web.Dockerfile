@@ -26,9 +26,17 @@ RUN pnpm --filter @sobama/web run build
 
 FROM nginx:1.30.6-trixie@sha256:42c68eab6f7e22611786a9fe1d1c019e275c50185bd54b8f75dc2b9184322703 AS runtime
 
-# Official base still contains two fixable HIGH findings in zlib1g.
+# Pin the affected Trixie runtime packages before removing unused modules.
 RUN apt-get update \
-    && apt-get install --yes --no-install-recommends --only-upgrade \
+    && DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends --only-upgrade \
+      libc-bin=2.41-12+deb13u6 \
+      libc6=2.41-12+deb13u6 \
+      libssl3t64=3.5.10-1~deb13u1 \
+      libzstd1=1.5.7+dfsg-1+deb13u1 \
+      login.defs=1:4.17.5-0+deb13u1 \
+      openssl=3.5.10-1~deb13u1 \
+      openssl-provider-legacy=3.5.10-1~deb13u1 \
+      passwd=1:4.17.5-0+deb13u1 \
       zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
     && apt-get purge --yes --auto-remove \
       nginx-module-acme nginx-module-geoip nginx-module-image-filter \
