@@ -70,6 +70,7 @@ RUN apt-get update \
       mount=2.38.1-5+deb12u4 \
       passwd=1:4.13.1+dfsg1-0+deb12u1 \
       perl-base=5.36.0-7+deb12u4 \
+      tzdata=2026f-0+deb12u1 \
       util-linux=2.38.1-5+deb12u4 \
       util-linux-extra=2.38.1-5+deb12u4 \
       zlib1g=1:1.2.13.dfsg-1+deb12u1 \
