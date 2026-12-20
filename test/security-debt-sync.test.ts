@@ -842,6 +842,51 @@ describe('bounded GitHub writes', () => {
     expect(paths).toHaveLength(4);
   });
 
+  it('follows canonical Dependabot cursors only within the verified repository', async () => {
+    const github = simulatedGitHub();
+    const seen: string[] = [];
+    github.intercept((_method, url) => {
+      seen.push(url.pathname);
+      if (url.pathname === '/repos/example/repository')
+        return Response.json({ id: 123, full_name: 'example/repository' });
+      if (url.pathname === '/repositories/123/dependabot/alerts')
+        return Response.json([{ number: 101 }]);
+      return Response.json([{ number: 100 }], {
+        headers: {
+          Link: `<https://api.github.com/repositories/123/dependabot/alerts${url.search}&after=cursor>; rel="next"`,
+        },
+      });
+    });
+    for (const state of ['open', 'auto_dismissed']) {
+      expect(
+        await github.api.listAll(`/repos/example/repository/dependabot/alerts?state=${state}`),
+      ).toEqual([{ number: 100 }, { number: 101 }]);
+    }
+    expect(seen.filter((path) => path === '/repos/example/repository')).toHaveLength(1);
+  });
+
+  it.each([
+    '/repositories/999/dependabot/alerts?state=open&per_page=100&after=cursor',
+    '/repositories/123/issues?state=open&per_page=100&after=cursor',
+    '/repositories/123/dependabot/alerts?state=open&per_page=100&page=2',
+    '/repositories/123/dependabot/alerts?state=auto_dismissed&per_page=100&after=cursor',
+  ])('stops before fetching an invalid Dependabot link %s', async (next) => {
+    const github = simulatedGitHub();
+    const seen: string[] = [];
+    github.intercept((_method, url) => {
+      seen.push(url.pathname);
+      if (url.pathname === '/repos/example/repository')
+        return Response.json({ id: 123, full_name: 'example/repository' });
+      return Response.json([], {
+        headers: { Link: `<https://api.github.com${next}>; rel="next"` },
+      });
+    });
+    await expect(
+      github.api.listAll('/repos/example/repository/dependabot/alerts?state=open'),
+    ).rejects.toThrow();
+    expect(seen.every((path) => path.startsWith('/repos/example/repository'))).toBe(true);
+  });
+
   it('fails an incomplete Dependabot list and logs only allowlisted error fields', async () => {
     const github = simulatedGitHub();
     github.intercept((_method, url) => {

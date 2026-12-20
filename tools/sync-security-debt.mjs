@@ -1149,7 +1149,11 @@ export function createGitHubClient(token, report, limits, runtime = {}) {
   /** @param {string} path @returns {Promise<unknown[]>} */
   async function listAll(path) {
     const original = new URL(path, 'https://api.github.com');
-    const issueRepository = /^\/repos\/([^/]+\/[^/]+)\/issues$/u.exec(original.pathname)?.[1];
+    const resource = /^\/repos\/([^/]+\/[^/]+)\/(issues|dependabot\/alerts)$/u.exec(
+      original.pathname,
+    );
+    const repository = resource?.[1];
+    const endpoint = resource?.[2];
     /** @type {unknown[]} */
     const items = [];
     let current = path + (path.includes('?') ? '&' : '?') + 'per_page=100';
@@ -1166,24 +1170,27 @@ export function createGitHubClient(token, report, limits, runtime = {}) {
       if (url.origin !== 'https://api.github.com' || url.username || url.password || url.hash)
         throw new GitHubSyncError('invalid-pagination-link');
       if (url.pathname !== original.pathname) {
-        if (!issueRepository || !/^\/repositories\/[1-9]\d*\/issues$/u.test(url.pathname))
+        const canonical = /^\/repositories\/[1-9]\d*\/(issues|dependabot\/alerts)$/u.exec(
+          url.pathname,
+        );
+        if (!repository || !endpoint || canonical?.[1] !== endpoint)
           throw new GitHubSyncError('invalid-pagination-link');
-        let id = repositoryIds.get(issueRepository);
+        let id = repositoryIds.get(repository);
         if (!id) {
-          const metadata = await request(`/repos/${issueRepository}`);
+          const metadata = await request(`/repos/${repository}`);
           if (
             !isRecord(metadata) ||
             !Number.isSafeInteger(metadata.id) ||
             typeof metadata.id !== 'number' ||
             metadata.id <= 0 ||
             typeof metadata.full_name !== 'string' ||
-            metadata.full_name.toLowerCase() !== issueRepository.toLowerCase()
+            metadata.full_name.toLowerCase() !== repository.toLowerCase()
           )
             throw new GitHubSyncError('invalid-repository-identity');
           id = metadata.id;
-          repositoryIds.set(issueRepository, id);
+          repositoryIds.set(repository, id);
         }
-        if (url.pathname !== `/repositories/${id}/issues`)
+        if (url.pathname !== `/repositories/${id}/${endpoint}`)
           throw new GitHubSyncError('invalid-pagination-link');
       }
       for (const [key, value] of original.searchParams) {
@@ -1196,7 +1203,7 @@ export function createGitHubClient(token, report, limits, runtime = {}) {
         if (original.searchParams.has(key)) continue;
         if (
           (key === 'per_page' && value === '100') ||
-          (key === 'page' && /^[1-9]\d*$/u.test(value)) ||
+          (key === 'page' && endpoint === 'issues' && /^[1-9]\d*$/u.test(value)) ||
           (['after', 'before'].includes(key) && /^[a-zA-Z0-9_=+-]{1,512}$/u.test(value))
         )
           continue;
