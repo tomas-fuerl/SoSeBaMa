@@ -99,6 +99,15 @@ RUN apt-get update \
     && rm -f /usr/bin/npm /usr/bin/npx /usr/bin/yarn /usr/bin/yarnpkg \
        /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
 
+# Only Chromium is exercised here. Remove the unused Ubuntu media codecs
+# before flattening, without autoremove or changes to the browser bundles.
+RUN DEBIAN_FRONTEND=noninteractive apt-get purge --yes \
+      gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-0 gstreamer1.0-libav \
+      libavcodec60 libavfilter9 libavformat60 libavutil58 libpostproc57 \
+      libswresample4 libswscale7 \
+    && apt-get check \
+    && rm -rf /var/cache/apt /var/lib/apt/lists
+
 # A FROM prepared runtime would still distribute deleted cache/log layers.
 # Copy only its merged filesystem, not its history. Preserve OS package records
 # and browser licences so scanners and attribution remain effective.
