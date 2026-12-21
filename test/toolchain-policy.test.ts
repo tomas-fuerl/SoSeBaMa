@@ -367,6 +367,21 @@ describe('pinned browser runtime', () => {
     expect(dockerfile).toContain('apt=2.8.4ubuntu0.1 libapt-pkg6.0t64=2.8.4ubuntu0.1');
     expect(dockerfile).toContain('libpcre2-8-0=10.42-4ubuntu2.2');
     expect(dockerfile).toContain('/usr/lib/node_modules /usr/local/lib/node_modules');
+    const prepared = dockerfile.split('FROM scratch AS runtime')[0] ?? '';
+    const purge = prepared.split('apt-get purge --yes')[1]?.split('&&')[0] ?? '';
+    expect(purge.replaceAll('\\', '').trim().split(/\s+/u)).toEqual([
+      'gstreamer1.0-plugins-bad',
+      'libgstreamer-plugins-bad1.0-0',
+      'gstreamer1.0-libav',
+      'libavcodec60',
+      'libavfilter9',
+      'libavformat60',
+      'libavutil58',
+      'libpostproc57',
+      'libswresample4',
+      'libswscale7',
+    ]);
+    expect(prepared).toContain('&& apt-get check');
     expect(dockerfile).not.toMatch(
       /playwright install|--allow-unauthenticated|--allow-downgrades/u,
     );

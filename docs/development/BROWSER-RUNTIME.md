@@ -128,6 +128,27 @@ und `arm64` auf. Das ist keine Bequemlichkeit, sondern notwendig: CI läuft auf
 `amd64`, Entwicklungsmaschinen häufig auf `arm64`. Ein Plattformdigest würde auf
 der jeweils anderen Architektur fehlschlagen.
 
+## Medienpakete im Testimage
+
+Für die drei Chromium-Tests sind die Ubuntu-Pakete für FFmpeg, die
+GStreamer-Anbindung an FFmpeg und die GStreamer-Sammlung `plugins-bad`
+entbehrlich. Der Build entfernt gezielt zehn Pakete vor dem Kopieren in
+die letzte Stufe. Die Prüfung mit `apt-get check` muss danach bestehen.
+Die mit Playwright gelieferten Programme bleiben unverändert.
+
+Vergleiche bei Änderungen den Paketbestand vor und nach der Bereinigung.
+Prüfe, dass ausschließlich die im Toolchain-Test benannten Pakete entfallen,
+die übrigen Versionen gleich bleiben und der vollständige Scan die
+Betriebssystempakete weiterhin erfasst. Verwende für den Browsertest dieselbe
+Image-ID wie beim Scan. Bei unerwarteten Paketänderungen oder fehlenden
+Bibliotheken den Test anhalten und die Ursache klären.
+
+Die Prüfung gilt für die lokale Auslieferung der Startseite über Chromium.
+Vor Videowiedergabe, Medienimport oder dem Einsatz anderer Browser im
+Container die erforderlichen Bibliotheken erneut bestimmen. Ein Rückbau
+nimmt den zusätzlichen Bereinigungsschritt und die zugehörige Prüfung
+zusammen zurück. Anschließend das Image neu bauen, scannen und testen.
+
 ## Warum die Chromium-Sandbox abgeschaltet ist
 
 Das Herstellerimage läuft ab Werk als `root`; das eigene Testimage und der Smoke laufen als
