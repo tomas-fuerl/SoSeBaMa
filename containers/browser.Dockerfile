@@ -1,6 +1,6 @@
 # Test-only runtime; never used by the application images.
 # Keep this source equal to containers/browser-runtime.json (policy-tested).
-FROM mcr.microsoft.com/playwright:v1.65.0-noble@sha256:6e3fb709361521eb27161606e6da6d2674e5e89fa16516cb37d6fdd91372273d AS prepared
+FROM mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199 AS prepared
 
 # Pin affected Ubuntu packages without downloading browsers or npm.
 RUN apt-get update \
